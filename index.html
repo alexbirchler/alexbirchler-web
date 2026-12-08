@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Birchler · DevSecOps &amp; Platform Engineer</title>
+<meta name="description" content="DevSecOps y Platform Engineer en Tenerife. Pipelines, seguridad y automatización con IA.">
+<style>
+:root{--bg:#070b14;--card:#0f1626;--line:#223049;--txt:#e6edf7;--mut:#93a4c0;--a:#38e1c6;--b:#7c8cff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(600px 400px at 85% 0%,rgba(124,140,255,.18),transparent),
+ radial-gradient(600px 400px at 0% 30%,rgba(56,225,198,.12),transparent),
+ linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/44px 44px,
+ linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/44px 44px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px;gap:12px;flex-wrap:wrap}
+nav .logo{font-family:var(--mono);color:var(--a)}
+nav ul{display:flex;gap:22px;list-style:none;color:var(--mut)}
+nav a:hover{color:var(--txt)}
+header{padding:56px 0 30px}
+.tag{font-family:var(--mono);font-size:13px;color:var(--a)}
+h1{font-size:clamp(36px,7vw,68px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 18px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{max-width:600px;color:var(--mut);font-size:18px}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:11px 20px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:15px;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a)}
+.btn.main{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:#06101a}
+.panel{background:rgba(15,22,38,.85);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:26px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:24px;flex-wrap:wrap}
+.bar button{background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.bar button:hover{border-color:var(--a)}
+.flow{display:flex;align-items:flex-start}
+.node{width:84px;flex:none;text-align:center;font-size:13px;color:var(--mut)}
+.node i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 8px;border-radius:16px;border:2px solid var(--line);background:var(--bg);transition:.3s}
+.node svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.node.run{color:var(--txt)}
+.node.run i{border-color:var(--b);color:var(--b);animation:pulse .8s infinite}
+.node.ok{color:var(--txt)}
+.node.ok i{border-color:var(--a);color:var(--a);box-shadow:0 0 22px rgba(56,225,198,.35)}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(124,140,255,.15)}}
+.link{flex:1;height:2px;background:var(--line);margin-top:28px;position:relative}
+.link::after{content:"";position:absolute;left:0;top:0;height:100%;width:0;background:var(--a)}
+.link.go::after{width:100%;transition:width .55s linear}
+.link.go::before{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 14px var(--a);opacity:0;animation:travel .55s linear;z-index:1}
+@keyframes travel{from{left:0;opacity:1}to{left:calc(100% - 10px);opacity:1}}
+#log{font-family:var(--mono);font-size:13px;color:var(--mut);background:#050810;border-radius:10px;padding:14px;margin-top:24px;height:158px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#log div::before{content:"› ";color:var(--b)}
+#log .done{color:var(--a)}
+section{padding:64px 0 0}
+h2{font-size:28px;letter-spacing:-.02em;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+#stack .grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.25s}
+.card:hover{border-color:var(--b);transform:translateY(-4px)}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--a);border:1px solid var(--a);border-radius:6px;padding:0 7px;margin-bottom:10px}
+.time{border-left:2px solid var(--line);padding-left:24px}
+.time li{list-style:none;position:relative;margin-bottom:26px}
+.time li::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--a)}
+.time p{color:var(--mut);font-size:15px}
+footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.js .reveal{opacity:0;transform:translateY(22px);transition:.6s}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:700px){
+ nav ul{gap:16px}
+ .flow{flex-direction:column;align-items:center}
+ .link{width:2px;height:26px;flex:none;margin:4px 0}
+ .link::after{width:100%;height:0}
+ .link.go::after{height:100%;transition:height .55s linear}
+ .link.go::before{left:-4px;top:0;animation-name:fall}
+}
+@keyframes fall{from{top:0;opacity:1}to{top:calc(100% - 10px);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <a class="logo" href="#">alexbirchler.es</a>
+ <ul><li><a href="#stack">Stack</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#contacto">Contacto</a></li></ul>
+</nav>
+
+<header>
+ <div class="tag">DevSecOps &amp; Platform Engineer · Tenerife · remoto</div>
+ <h1>Alexander Birchler.<br><span>Automatizo de commit a producción.</span></h1>
+ <p>Construyo pipelines seguros y plataformas para equipos de desarrollo. Más de 10 años en automatización de QA, ahora sumando DevSecOps e inteligencia artificial.</p>
+ <div class="btns"><a class="btn main" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></div>
+</header>
+
+<div class="panel" aria-label="Simulación de un pipeline automatizado">
+ <div class="bar"><span>pipeline de ejemplo · simulación</span><button id="again" type="button">▶ Ejecutar</button></div>
+ <div class="flow" id="flow"></div>
+ <div id="log"></div>
+</div>
+
+<section id="stack" class="reveal">
+ <h2>Stack</h2>
+ <div class="grid">
+  <div class="card"><h3>Plataforma y CI/CD</h3><p>Componentes y pipelines reutilizables, contenedores y despliegues.</p><div class="chips"><span>GitLab CI</span><span>Kubernetes</span><span>OpenShift</span><span>Docker</span><span>Helm</span></div></div>
+  <div class="card"><h3>Seguridad</h3><p>Análisis de vulnerabilidades y cumplimiento dentro del pipeline.</p><div class="chips"><span>Trivy</span><span>Grype</span><span>SonarQube</span><span>Kubescape</span><span>CIS-CAT</span></div></div>
+  <div class="card"><h3>Calidad</h3><p>La base de mi trayectoria: pruebas automatizadas, TDD y BDD.</p><div class="chips"><span>Playwright</span><span>Selenium</span><span>Pytest</span><span>SpiraTest</span></div></div>
+  <div class="card"><h3>IA y observabilidad</h3><p>Agentes de IA en el día a día, automatización de flujos y métricas.</p><div class="chips"><span>Agentes IA</span><span>n8n</span><span>Prometheus</span><span>Grafana</span></div></div>
+ </div>
+</section>
+
+<section id="proyectos" class="reveal">
+ <h2>Proyectos</h2>
+ <div class="grid">
+  <div class="card"><span class="badge">en desarrollo</span><h3>GitOps Pipeline Monitor</h3><p>Panel de observabilidad de pipelines que consulta la API de GitLab, con patrón GitOps de dos repositorios.</p><div class="chips"><span>Vue 3</span><span>FastAPI</span><span>PostgreSQL</span><span>minikube</span></div></div>
+  <div class="card"><span class="badge">en marcha</span><h3>Automatización autoalojada</h3><p>Mi propia instancia de n8n con PostgreSQL en un VPS, publicada con HTTPS.</p><div class="chips"><span>n8n</span><span>Dokploy</span><span>Let's Encrypt</span></div></div>
+  <div class="card"><span class="badge">laboratorio</span><h3>Infraestructura como código</h3><p>Prácticas con Terraform y AWS en un entorno local emulado.</p><div class="chips"><span>Terraform</span><span>AWS</span><span>Docker</span></div></div>
+ </div>
+</section>
+
+<section id="experiencia" class="reveal">
+ <h2>Experiencia</h2>
+ <ul class="time">
+  <li><h3>DevSecOps &amp; Platform Engineer</h3><p>Actualidad · Capgemini Engineering. Componentes CI/CD de GitLab y pipelines de seguridad.</p></li>
+  <li><h3>Pipelines sobre OpenShift</h3><p>Capgemini. Automatización de pipelines y trabajo con pods.</p></li>
+  <li><h3>QA Automation y DevOps</h3><p>Más de 10 años de trayectoria en empresas como Altran, Aubay, Securitas Direct, Orange, Telefónica e Isban (Banco Santander).</p></li>
+ </ul>
+</section>
+
+<section id="contacto" class="reveal">
+ <h2>Contacto</h2>
+ <p id="soon" style="color:var(--mut)">Muy pronto añadiré aquí mis datos de contacto.</p>
+ <div class="btns" id="links"></div>
+</section>
+
+<footer>© <span id="year"></span> Alexander Birchler</footer>
+</div>
+
+<script>
+// Rellena solo lo que quieras publicar. Lo que quede vacío no se muestra.
+const CONTACTO = {
+  Email: "",     // "mailto:tu@correo.es"
+  LinkedIn: "",  // "https://www.linkedin.com/in/tu-usuario"
+  GitHub: ""     // "https://github.com/tu-usuario"
+};
+
+document.documentElement.classList.add("js");
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+
+for (const [name, url] of Object.entries(CONTACTO)) {
+  if (!url) continue;
+  const a = document.createElement("a");
+  a.className = "btn"; a.href = url; a.textContent = name;
+  $("links").append(a);
+  $("soon").hidden = true;
+}
+
+const STEPS = [
+  ["Commit",  '<circle cx="12" cy="12" r="4"/><path d="M2 12h6M16 12h6"/>', "git push → pipeline iniciado"],
+  ["Build",   '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>', "imagen de contenedor construida"],
+  ["Tests",   '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9"/>', "pruebas automatizadas superadas"],
+  ["Seguridad",'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>', "escaneo de vulnerabilidades completado"],
+  ["Deploy",  '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', "despliegue aplicado en el clúster"],
+  ["Monitor", '<path d="M3 12h4l3-7 4 14 3-7h4"/>', "métricas activas, servicio estable"]
+];
+
+STEPS.forEach(([name, icon], i) => {
+  if (i) $("flow").insertAdjacentHTML("beforeend", '<div class="link"></div>');
+  $("flow").insertAdjacentHTML("beforeend", `<div class="node"><i><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></i>${name}</div>`);
+});
+
+const nodes = [...document.querySelectorAll(".node")];
+const links = [...document.querySelectorAll(".link")];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+let running = false;
+
+function say(text, cls = "") {
+  const d = document.createElement("div");
+  d.textContent = text; d.className = cls;
+  $("log").append(d);
+  while ($("log").children.length > 5) $("log").firstChild.remove();
+}
+
+async function run() {
+  if (running) return;
+  running = true;
+  $("log").textContent = "";
+  nodes.forEach(n => n.classList.remove("ok", "run"));
+  links.forEach(l => l.classList.remove("go"));
+  for (let i = 0; i < STEPS.length; i++) {
+    if (i) { links[i - 1].classList.add("go"); await wait(550); }
+    nodes[i].classList.add("run");
+    await wait(650);
+    nodes[i].classList.replace("run", "ok");
+    say(STEPS[i][2]);
+  }
+  say("✔ pipeline completado", "done");
+  running = false;
+  if (!still) timer = setTimeout(run, 4000);
+}
+let timer;
+$("again").onclick = () => { clearTimeout(timer); run(); };
+run();
+
+const sections = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold: .05});
+  sections.forEach(s => io.observe(s));
+} else sections.forEach(s => s.classList.add("in"));
+</script>
+</body>
+</html>
