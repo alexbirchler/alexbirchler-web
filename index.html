@@ -141,7 +141,7 @@ footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var
 <script>
 // Rellena solo lo que quieras publicar. Lo que quede vacío no se muestra.
 const CONTACTO = {
-  Email: "",     // "mailto:tu@correo.es"
+  Email: "mailto:alexbirchler@gmail.com",
   LinkedIn: "",  // "https://www.linkedin.com/in/tu-usuario"
   GitHub: ""     // "https://github.com/tu-usuario"
 };
@@ -153,7 +153,7 @@ $("year").textContent = new Date().getFullYear();
 for (const [name, url] of Object.entries(CONTACTO)) {
   if (!url) continue;
   const a = document.createElement("a");
-  a.className = "btn"; a.href = url; a.textContent = name;
+  a.className = "btn"; a.href = url; a.textContent = url.startsWith("mailto:") ? url.slice(7) : name;
   $("links").append(a);
   $("soon").hidden = true;
 }
