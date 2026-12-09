@@ -5,7 +5,11 @@
 <meta name="deploy-check" content="webhook-https">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alexander Birchler · DevSecOps &amp; Platform Engineer</title>
-<meta name="description" content="DevSecOps y Platform Engineer en Spain. Especialista en agentes de IA, pipelines, seguridad y automatización.">
+<meta name="description" content="DevSecOps y Platform Engineer en Spain. IA y automatización a tu medida: agentes de IA y aplicaciones para pymes.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070b14">
 <style>
 :root{--bg:#070b14;--card:#0f1626;--line:#223049;--txt:#e6edf7;--mut:#93a4c0;--a:#38e1c6;--b:#7c8cff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -70,6 +74,15 @@ h2{font-size:28px;letter-spacing:-.02em;margin-bottom:22px}
 footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .js .reveal{opacity:0;transform:translateY(22px);transition:.6s}
 .js .reveal.in{opacity:1;transform:none}
+.btn.icon{display:inline-grid;place-items:center;width:52px;padding:11px 0;color:var(--a);border-color:rgba(56,225,198,.55);background:rgba(56,225,198,.07)}
+.btn.icon svg,.btn.mail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.icon:hover,.btn.mail:hover{box-shadow:0 0 24px rgba(56,225,198,.35)}
+.btn.mail{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;color:var(--a);border-color:var(--a);background:rgba(56,225,198,.07);font-size:16px}
+.btn.mail span{color:var(--txt)}
+.ctrl{display:flex;align-items:center;gap:14px}
+.dots{display:flex;gap:8px}
+.dots button{width:12px;height:12px;padding:0;border-radius:50%;border:1px solid var(--mut);background:none}
+.dots button.on{background:var(--a);border-color:var(--a)}
 .stage{position:relative;padding-top:112px}
 #bot,#say{position:absolute;left:0;top:0;opacity:0;transition:transform .55s ease-in-out,opacity .3s;z-index:2}
 #bot.on,#say.on{opacity:1}
@@ -122,13 +135,13 @@ footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var
 
 <header>
  <div class="tag">DevSecOps &amp; Platform Engineer · Especialista en agentes de IA · Spain · remoto</div>
- <h1>Alexander Birchler.<br><span>Agentes de IA que automatizan de commit a producción.</span></h1>
- <p>Construyo pipelines seguros y plataformas para equipos de desarrollo. Especialista en agentes de IA, con más de 10 años en automatización de QA y experiencia en DevSecOps.</p>
- <div class="btns"><a class="btn main" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></div>
+ <h1>Alexander Birchler.<br><span>IA y automatización a tu medida.</span></h1>
+ <p>Agentes de IA y automatizaciones que simplifican las aplicaciones y la gestión de tu empresa. Más de 10 años en automatización de QA y experiencia en DevSecOps.</p>
+ <div class="btns"><a class="btn main" href="#proyectos">Ver proyectos</a><a class="btn icon" id="mailbtn" href="mailto:alexbirchler@gmail.com" aria-label="Enviar un email a alexbirchler@gmail.com" title="Enviar un email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z"/><path d="M3.5 7.5l8.5 6.5 8.5-6.5"/></svg></a></div>
 </header>
 
-<div class="panel" aria-label="Simulación de un pipeline automatizado">
- <div class="bar"><span>agente de IA operando un pipeline · simulación</span><button id="again" type="button">▶ Ejecutar</button></div>
+<div class="panel" aria-label="Simulación de ejemplo: un agente de IA automatizando un proceso">
+ <div class="bar"><span id="cap"></span><div class="ctrl"><div class="dots" id="dots"></div><button id="again" type="button">Siguiente ▶</button></div></div>
  <div class="stage" id="stage">
   <div class="flow" id="flow"></div>
   <div id="say" aria-hidden="true"></div>
@@ -195,7 +208,7 @@ footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var
 
 <section id="contacto" class="reveal">
  <h2>Contacto</h2>
- <p id="soon" style="color:var(--mut)">Muy pronto añadiré aquí mis datos de contacto.</p>
+ <p id="soon" style="color:var(--mut)">Cuéntame tu caso y te respondo por email.</p>
  <div class="btns" id="links"></div>
 </section>
 
@@ -214,31 +227,103 @@ document.documentElement.classList.add("js");
 const $ = id => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
 
+const MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z"/><path d="M3.5 7.5l8.5 6.5 8.5-6.5"/></svg>';
 for (const [name, url] of Object.entries(CONTACTO)) {
   if (!url) continue;
   const a = document.createElement("a");
-  a.className = "btn"; a.href = url; a.textContent = url.startsWith("mailto:") ? url.slice(7) : name;
+  a.href = url;
+  if (url.startsWith("mailto:")) {
+    const addr = url.slice(7);
+    a.className = "btn mail";
+    a.setAttribute("aria-label", "Enviar un email a " + addr);
+    a.innerHTML = MAIL + "<span></span>";
+    a.lastChild.textContent = addr;
+  } else { a.className = "btn"; a.textContent = name; }
   $("links").append(a);
-  $("soon").hidden = true;
 }
 
-const STEPS = [
-  ["Commit",  '<circle cx="12" cy="12" r="4"/><path d="M2 12h6M16 12h6"/>', "git push → pipeline iniciado"],
-  ["Build",   '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>', "imagen de contenedor construida"],
-  ["Tests",   '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9"/>', "pruebas automatizadas superadas"],
-  ["Seguridad",'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>', "escaneo de vulnerabilidades completado"],
-  ["Deploy",  '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', "despliegue aplicado en el clúster"],
-  ["Monitor", '<path d="M3 12h4l3-7 4 14 3-7h4"/>', "métricas activas, servicio estable"]
+const ICONS = {
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  spark:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
+  cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',
+  mail:'<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>',
+  doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+  table:'<path d="M3 5h18v14H3zM3 10h18M9 5v14"/>',
+  user:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.7l6.2-.9z"/>',
+  store:'<path d="M4 8h16l-1 12H5zM8 8a4 4 0 018 0"/>',
+  clock:'<path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"/>',
+  search:'<path d="M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5"/>',
+  fork:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>'
+};
+
+// [etiqueta, icono, acción del robot, texto del robot, línea del registro]
+const SCENES = [
+  {title:"gestor de citas · clínica dental", steps:[
+    ["Mensaje","chat","read","leyendo","el paciente pide cita por WhatsApp"],
+    ["Entender","spark","scan","entendiendo","la IA entiende el motivo y la urgencia"],
+    ["Agenda","cal","read","consultando","consulta los huecos libres del calendario"],
+    ["Reservar","check","push","reservando","cita reservada en el calendario"],
+    ["Confirmar","chat","push","confirmando","confirmación enviada al paciente"],
+    ["Recordar","bell","read","programando","recordatorio programado 24 h antes"]]},
+  {title:"reservas · peluquería", steps:[
+    ["Reserva","user","read","leyendo","el cliente reserva desde la web"],
+    ["Hueco","clock","scan","buscando","busca el hueco disponible"],
+    ["Asignar","user","push","asignando","asigna profesional y servicio"],
+    ["Confirmar","check","push","confirmando","confirmación enviada al cliente"],
+    ["Recordar","bell","read","programando","recordatorio el día anterior"],
+    ["Reseña","star","push","pidiendo","pide una reseña tras la visita"]]},
+  {title:"atención al cliente · tienda", steps:[
+    ["Pregunta","chat","read","leyendo","el cliente pregunta por su pedido"],
+    ["Clasificar","spark","scan","clasificando","la IA clasifica la consulta"],
+    ["Catálogo","store","read","buscando","busca en catálogo y políticas"],
+    ["Responder","chat","push","respondiendo","responde al instante, a cualquier hora"],
+    ["Derivar","user","test","revisando","si hace falta, pasa a una persona"],
+    ["Registrar","table","read","anotando","registra la consulta"]]},
+  {title:"facturas · gestoría", steps:[
+    ["Factura","mail","read","leyendo","llega una factura por email"],
+    ["Extraer","doc","scan","extrayendo","extrae proveedor, fecha e importe"],
+    ["Clasificar","spark","scan","clasificando","la clasifica por categoría"],
+    ["Registrar","table","push","anotando","la registra en la hoja de cálculo"],
+    ["Validar","check","test","revisando","comprueba que no falte nada"],
+    ["Avisar","bell","push","avisando","avisa si hay algo que corregir"]]},
+  {title:"reservas · restaurante", steps:[
+    ["Reserva","chat","read","leyendo","reserva por WhatsApp o web"],
+    ["Aforo","search","scan","comprobando","comprueba el aforo disponible"],
+    ["Mesa","table","push","asignando","asigna la mesa"],
+    ["Cocina","fork","read","avisando","avisa a cocina"],
+    ["Confirmar","check","push","confirmando","confirma al cliente"],
+    ["Recordar","bell","read","programando","recordatorio antes de la visita"]]}
 ];
 
-STEPS.forEach(([name, icon], i) => {
-  if (i) $("flow").insertAdjacentHTML("beforeend", '<div class="link"></div>');
-  $("flow").insertAdjacentHTML("beforeend", `<div class="node"><i><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></i>${name}</div>`);
+let nodes = [], links = [], cur = 0, token = 0, at = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+
+SCENES.forEach((sc, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", `Ejemplo ${i + 1}: ${sc.title}`);
+  b.onclick = () => play(i);
+  $("dots").append(b);
 });
 
-const nodes = [...document.querySelectorAll(".node")];
-const ACTS = [["read","revisando"],["build","compilando"],["test","probando"],["scan","escaneando"],["push","desplegando"],["read","vigilando"]];
-let at = 0;
+function build(i) {
+  const sc = SCENES[i];
+  $("flow").innerHTML = "";
+  sc.steps.forEach(([name, icon], k) => {
+    if (k) $("flow").insertAdjacentHTML("beforeend", '<div class="link"></div>');
+    $("flow").insertAdjacentHTML("beforeend", `<div class="node"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg></i>${name}</div>`);
+  });
+  nodes = [...document.querySelectorAll(".node")];
+  links = [...document.querySelectorAll(".link")];
+  $("cap").textContent = `ejemplo ${i + 1}/${SCENES.length} · ${sc.title} · simulación`;
+  [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === i));
+  $("log").textContent = "";
+}
+
 function place(i) {
   at = i;
   const n = nodes[i], bot = $("bot"), say = $("say"), W = $("stage").clientWidth;
@@ -255,11 +340,7 @@ function place(i) {
   bot.classList.add("on"); say.classList.add("on");
 }
 function act(name, text) { $("bot").dataset.act = name; $("say").textContent = text; }
-addEventListener("resize", () => place(at));
-const links = [...document.querySelectorAll(".link")];
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
-let running = false;
+addEventListener("resize", () => nodes.length && place(at));
 
 function say(text, cls = "") {
   const d = document.createElement("div");
@@ -268,29 +349,29 @@ function say(text, cls = "") {
   while ($("log").children.length > 5) $("log").firstChild.remove();
 }
 
-async function run() {
-  if (running) return;
-  running = true;
-  $("log").textContent = "";
-  nodes.forEach(n => n.classList.remove("ok", "run"));
-  links.forEach(l => l.classList.remove("go"));
-  for (let i = 0; i < STEPS.length; i++) {
-    act("walk", "…"); place(i);
-    if (i) { links[i - 1].classList.add("go"); await wait(550); }
-    nodes[i].classList.add("run");
-    act(...ACTS[i]);
-    await wait(1100);
-    nodes[i].classList.replace("run", "ok");
-    say(STEPS[i][2]);
+async function play(i) {
+  const t = ++token;
+  cur = i;
+  build(i);
+  const steps = SCENES[i].steps;
+  for (let k = 0; k < steps.length; k++) {
+    act("walk", "…"); place(k);
+    if (k) { links[k - 1].classList.add("go"); await wait(550); if (t !== token) return; }
+    nodes[k].classList.add("run");
+    act(steps[k][2], steps[k][3]);
+    await wait(1100); if (t !== token) return;
+    nodes[k].classList.replace("run", "ok");
+    say(steps[k][4]);
   }
-  say("✔ pipeline completado", "done");
+  say("✔ proceso completado", "done");
   act("done", "¡hecho!");
-  running = false;
-  if (!still) timer = setTimeout(run, 4000);
+  if (!still) {
+    await wait(3000); if (t !== token) return;
+    play((i + 1) % SCENES.length);
+  }
 }
-let timer;
-$("again").onclick = () => { clearTimeout(timer); run(); };
-run();
+$("again").onclick = () => play((cur + 1) % SCENES.length);
+play(0);
 
 const sections = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
