@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px;gap:12px;flex-wrap:wrap}
 nav .logo{font-family:var(--mono);color:var(--a)}
-nav ul{display:flex;gap:22px;list-style:none;color:var(--mut)}
+nav ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;color:var(--mut)}
 nav a:hover{color:var(--txt)}
 header{padding:56px 0 30px}
 .tag{font-family:var(--mono);font-size:13px;color:var(--a)}
@@ -79,6 +79,13 @@ footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var
 .btn.icon:hover,.btn.mail:hover{box-shadow:0 0 24px rgba(56,225,198,.35)}
 .btn.mail{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;color:var(--a);border-color:var(--a);background:rgba(56,225,198,.07);font-size:16px}
 .btn.mail span{color:var(--txt)}
+.card .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);color:var(--a);margin-bottom:14px;background:rgba(56,225,198,.06)}
+.card .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2.sub{margin-top:44px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.step b{font:13px var(--mono);color:var(--b)}
+.cta{margin-top:30px;padding:26px;border-radius:16px;border:1px solid rgba(56,225,198,.35);background:linear-gradient(120deg,rgba(56,225,198,.1),rgba(124,140,255,.1));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cta h3{font-size:20px;max-width:520px}
 .ctrl{display:flex;align-items:center;gap:14px}
 .dots{display:flex;gap:8px}
 .dots button{width:12px;height:12px;padding:0;border-radius:50%;border:1px solid var(--mut);background:none}
@@ -115,7 +122,7 @@ footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var
 #ia .grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 @media(max-width:700px){
  .stage{padding-top:0}
- nav ul{gap:16px}
+ nav ul{gap:8px 16px}
  .flow{flex-direction:column;align-items:center}
  .link{width:2px;height:26px;flex:none;margin:4px 0}
  .link::after{width:100%;height:0}
@@ -130,14 +137,14 @@ footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var
 <div class="wrap">
 <nav>
  <a class="logo" href="#">alexbirchler.es</a>
- <ul><li><a href="#ia">IA</a></li><li><a href="#stack">Stack</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#contacto">Contacto</a></li></ul>
+ <ul><li><a href="#servicios">Servicios</a></li><li><a href="#ia">IA</a></li><li><a href="#stack">Stack</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#contacto">Contacto</a></li></ul>
 </nav>
 
 <header>
  <div class="tag">DevSecOps &amp; Platform Engineer · Especialista en agentes de IA · Spain · remoto</div>
  <h1>Alexander Birchler.<br><span>IA y automatización a tu medida.</span></h1>
  <p>Agentes de IA y automatizaciones que simplifican las aplicaciones y la gestión de tu empresa. Más de 10 años en automatización de QA y experiencia en DevSecOps.</p>
- <div class="btns"><a class="btn main" href="#proyectos">Ver proyectos</a><a class="btn icon" id="mailbtn" href="mailto:alexbirchler@gmail.com" aria-label="Enviar un email a alexbirchler@gmail.com" title="Enviar un email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z"/><path d="M3.5 7.5l8.5 6.5 8.5-6.5"/></svg></a></div>
+ <div class="btns"><a class="btn main" href="#servicios">Ver servicios</a><a class="btn icon" id="mailbtn" href="mailto:alexbirchler@gmail.com" aria-label="Enviar un email a alexbirchler@gmail.com" title="Enviar un email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z"/><path d="M3.5 7.5l8.5 6.5 8.5-6.5"/></svg></a></div>
 </header>
 
 <div class="panel" aria-label="Simulación de ejemplo: un agente de IA automatizando un proceso">
@@ -166,6 +173,30 @@ footer{padding:36px 0;margin-top:56px;border-top:1px solid var(--line);color:var
  </div>
  <div id="log"></div>
 </div>
+
+<section id="servicios" class="reveal">
+ <div class="tag">para pymes y autónomos</div>
+ <h2>Qué puedo automatizar</h2>
+ <div class="grid">
+  <div class="card svc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Atención al cliente</h3><p>Un asistente de IA que responde las dudas frecuentes por WhatsApp o web y pasa a una persona cuando hace falta.</p></div>
+  <div class="card svc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></div><h3>Citas y reservas</h3><p>Reservas, confirmaciones y recordatorios automáticos, conectados a tu calendario.</p></div>
+  <div class="card svc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></div><h3>Facturas y documentos</h3><p>Lectura de facturas y documentos, y registro de sus datos en tu hoja de cálculo o programa.</p></div>
+  <div class="card svc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-8"/></svg></div><h3>Informes y datos</h3><p>Resúmenes e informes periódicos que se generan solos a partir de tus datos.</p></div>
+  <div class="card svc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 01-10 0zM12 17v4"/></svg></div><h3>Conectar tus herramientas</h3><p>Que el correo, el calendario, las hojas de cálculo y otras aplicaciones trabajen juntas, sin copiar y pegar.</p></div>
+  <div class="card svc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div><h3>Aplicaciones a medida</h3><p>Paneles y pequeñas aplicaciones web adaptadas a cómo trabaja tu negocio.</p></div>
+ </div>
+ <h2 class="sub">Cómo trabajamos</h2>
+ <div class="steps">
+  <div class="card step"><b>01</b><h3>Hablamos</h3><p>Me cuentas qué tareas repetitivas te quitan tiempo.</p></div>
+  <div class="card step"><b>02</b><h3>Propuesta</h3><p>Te explico qué se puede automatizar y cómo, antes de empezar.</p></div>
+  <div class="card step"><b>03</b><h3>Prototipo</h3><p>Construyo una primera versión que puedes probar.</p></div>
+  <div class="card step"><b>04</b><h3>Puesta en marcha</h3><p>Lo dejo funcionando y lo ajustamos con el uso.</p></div>
+ </div>
+ <div class="cta">
+  <h3>¿Tienes una tarea repetitiva que te quita tiempo?</h3>
+  <a class="btn mail" href="mailto:alexbirchler@gmail.com" aria-label="Enviar un email a alexbirchler@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z"/><path d="M3.5 7.5l8.5 6.5 8.5-6.5"/></svg><span>Cuéntame tu caso</span></a>
+ </div>
+</section>
 
 <section id="ia" class="reveal">
  <div class="tag">especialidad</div>
